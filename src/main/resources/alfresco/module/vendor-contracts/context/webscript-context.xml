@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+        WS-01: GET /vc/contracts/expiring
+        Controller for the expiring contracts web script.
+        Bean ID follows the convention: webscript.{url-path-dots}.{method}
+    -->
+    <bean id="webscript.vc.contracts.expiring.get"
+          class="org.alfresco.vendorcontracts.webscript.ExpiringContractsWebScript"
+          parent="webscript">
+        <property name="searchService" ref="SearchService"/>
+        <property name="nodeService"   ref="nodeService"/>
+    </bean>
+
+</beans>

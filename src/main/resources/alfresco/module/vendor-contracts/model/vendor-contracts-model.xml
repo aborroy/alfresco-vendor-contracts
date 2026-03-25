@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model name="vc:contentModel" xmlns="http://www.alfresco.org/model/dictionary/1.0">
+
+    <description>Vendor Contracts content model — tracks vendor contracts with expiry dates, renewal flags, and responsible department.</description>
+    <version>1.0</version>
+
+    <imports>
+        <import uri="http://www.alfresco.org/model/dictionary/1.0" prefix="d"/>
+        <import uri="http://www.alfresco.org/model/content/1.0"    prefix="cm"/>
+    </imports>
+
+    <namespaces>
+        <namespace uri="http://www.example.com/model/vendorcontracts/1.0" prefix="vc"/>
+    </namespaces>
+
+    <!-- ============================================================
+         Constraints
+         ============================================================ -->
+    <constraints>
+
+        <constraint name="vc:contractStatusOptions" type="LIST">
+            <parameter name="allowedValues">
+                <list>
+                    <value>ACTIVE</value>
+                    <value>EXPIRED</value>
+                    <value>RENEWED</value>
+                    <value>PENDING</value>
+                </list>
+            </parameter>
+            <parameter name="caseSensitive"><value>true</value></parameter>
+        </constraint>
+
+        <constraint name="vc:departmentOptions" type="LIST">
+            <parameter name="allowedValues">
+                <list>
+                    <value>IT</value>
+                    <value>Finance</value>
+                    <value>Legal</value>
+                    <value>HR</value>
+                    <value>Operations</value>
+                    <value>Procurement</value>
+                    <value>Marketing</value>
+                    <value>Engineering</value>
+                </list>
+            </parameter>
+            <parameter name="caseSensitive"><value>true</value></parameter>
+        </constraint>
+
+        <constraint name="vc:vendorNameLength" type="LENGTH">
+            <parameter name="maxLength"><value>255</value></parameter>
+        </constraint>
+
+        <constraint name="vc:contractValueRange" type="MINMAX">
+            <parameter name="minValue"><value>0</value></parameter>
+        </constraint>
+
+    </constraints>
+
+    <!-- ============================================================
+         Types
+         ============================================================ -->
+    <types>
+
+        <type name="vc:vendorContract">
+            <title>Vendor Contract</title>
+            <description>A vendor contract document with expiry tracking, renewal status, and department ownership.</description>
+            <parent>cm:content</parent>
+            <properties>
+
+                <property name="vc:vendorName">
+                    <title>Vendor Name</title>
+                    <type>d:text</type>
+                    <mandatory>true</mandatory>
+                    <constraints>
+                        <constraint ref="vc:vendorNameLength"/>
+                    </constraints>
+                </property>
+
+                <property name="vc:expiryDate">
+                    <title>Expiry Date</title>
+                    <type>d:date</type>
+                    <mandatory>true</mandatory>
+                </property>
+
+                <property name="vc:renewalFlag">
+                    <title>Renewal Flag</title>
+                    <type>d:boolean</type>
+                    <mandatory>false</mandatory>
+                    <default>false</default>
+                </property>
+
+                <property name="vc:responsibleDepartment">
+                    <title>Responsible Department</title>
+                    <type>d:text</type>
+                    <mandatory>true</mandatory>
+                    <constraints>
+                        <constraint ref="vc:departmentOptions"/>
+                    </constraints>
+                </property>
+
+                <property name="vc:contractValue">
+                    <title>Contract Value</title>
+                    <type>d:double</type>
+                    <mandatory>false</mandatory>
+                    <constraints>
+                        <constraint ref="vc:contractValueRange"/>
+                    </constraints>
+                </property>
+
+                <property name="vc:contractStatus">
+                    <title>Contract Status</title>
+                    <type>d:text</type>
+                    <mandatory>false</mandatory>
+                    <default>ACTIVE</default>
+                    <constraints>
+                        <constraint ref="vc:contractStatusOptions"/>
+                    </constraints>
+                </property>
+
+                <property name="vc:notes">
+                    <title>Notes</title>
+                    <type>d:mltext</type>
+                    <mandatory>false</mandatory>
+                </property>
+
+            </properties>
+        </type>
+
+    </types>
+
+</model>

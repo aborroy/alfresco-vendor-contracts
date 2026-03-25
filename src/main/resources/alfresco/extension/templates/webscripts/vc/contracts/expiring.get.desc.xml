@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webscript>
+    <shortname>Expiring Contracts</shortname>
+    <description>Returns vendor contracts (vc:vendorContract) whose expiry date falls within the next N days. Optionally filtered by responsible department.</description>
+    <url>/vc/contracts/expiring?days={days}&amp;department={department}</url>
+    <url>/vc/contracts/expiring?days={days}</url>
+    <url>/vc/contracts/expiring</url>
+    <authentication>user</authentication>
+    <transaction>none</transaction>
+    <format default="json">argument</format>
+    <lifecycle>INTERNAL</lifecycle>
+</webscript>

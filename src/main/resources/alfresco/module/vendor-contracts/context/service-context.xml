@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+        VendorContractBehaviour — BEH-01 mandatory field validation +
+        BEH-02 automatic contractStatus derivation.
+        Both behaviours fire EVERY_EVENT on vc:vendorContract nodes.
+    -->
+    <bean id="vc.vendorContractBehaviour"
+          class="org.alfresco.vendorcontracts.behaviour.VendorContractBehaviour"
+          init-method="init">
+        <property name="policyComponent" ref="policyComponent"/>
+        <property name="nodeService"     ref="nodeService"/>
+        <property name="behaviourFilter" ref="policyBehaviourFilter"/>
+    </bean>
+
+</beans>
